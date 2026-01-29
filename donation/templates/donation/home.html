@@ -1,0 +1,433 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+<div class="card">
+    <!-- Hero Section -->
+    
+    <!-- Role Selection Cards -->
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-red), var(--light-red)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                <i class="fas fa-user-injured" style="font-size: 2.5rem; color: white;"></i>
+            </div>
+            <h3 style="color: var(--text-dark); margin-bottom: 1rem;">Patients</h3>
+            <p style="color: var(--text-light); line-height: 1.6; margin-bottom: 1.5rem;">
+                Need blood? Register as a patient and request blood from your hospital. Get verified requests fulfilled by donors.
+            </p>
+            <a href="{% url 'register' %}" class="btn btn-primary" onclick="setUserType('patient')">
+                <i class="fas fa-user-plus"></i> Register as Patient
+            </a>
+        </div>
+        
+        <div class="dashboard-card">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-red), var(--light-red)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                <i class="fas fa-hand-holding-heart" style="font-size: 2.5rem; color: white;"></i>
+            </div>
+            <h3 style="color: var(--text-dark); margin-bottom: 1rem;">Donors</h3>
+            <p style="color: var(--text-light); line-height: 1.6; margin-bottom: 1.5rem;">
+                Save lives by donating blood. One donation can help multiple patients. Register today to make a difference.
+            </p>
+            <a href="{% url 'register' %}" class="btn btn-primary" onclick="setUserType('donor')">
+                <i class="fas fa-heart"></i> Register as Donor
+            </a>
+        </div>
+        
+        <div class="dashboard-card">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-red), var(--light-red)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                <i class="fas fa-hospital" style="font-size: 2.5rem; color: white;"></i>
+            </div>
+            <h3 style="color: var(--text-dark); margin-bottom: 1rem;">Hospital Staff</h3>
+            <p style="color: var(--text-light); line-height: 1.6; margin-bottom: 1.5rem;">
+                Doctors and nurses can verify blood requests, manage donations, and ensure safe transfusion practices.
+            </p>
+            <a href="{% url 'register' %}" class="btn btn-primary" onclick="setUserType('hospital')">
+                <i class="fas fa-stethoscope"></i> Register as Staff
+            </a>
+        </div>
+    </div>
+    
+    <!-- Blood Compatibility Chart -->
+    <div style="margin-top: 4rem;">
+        <h2 style="text-align: center; color: var(--text-dark); margin-bottom: 2rem; position: relative;">
+            <span style="background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800;">Blood Compatibility Chart</span>
+            <div style="width: 100px; height: 4px; background: var(--gradient-primary); margin: 0.5rem auto 0; border-radius: 2px;"></div>
+        </h2>
+        
+        <div class="card" style="background: white; overflow: hidden;">
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; padding: 2rem;">
+                <!-- Chart Visualization -->
+                <div style="flex: 1; min-width: 300px;">
+                    <div id="compatibilityChart" style="width: 100%; height: 300px; position: relative;">
+                        <!-- Chart will be rendered by JavaScript -->
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <div style="display: inline-flex; align-items: center; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 15px; height: 15px; background: var(--primary-red); border-radius: 3px;"></div>
+                                <span style="font-size: 0.9rem;">Can Donate To</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 15px; height: 15px; background: #e2e8f0; border-radius: 3px;"></div>
+                                <span style="font-size: 0.9rem;">Cannot Donate To</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Compatibility Table -->
+                <div style="flex: 1; min-width: 300px;">
+                    <div style="background: var(--warm-gray); border-radius: 12px; padding: 1.5rem;">
+                        <h4 style="color: var(--text-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-info-circle" style="color: var(--primary-red);"></i>
+                            Quick Reference
+                        </h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                            <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary-red);">
+                                <div style="font-weight: 700; color: var(--text-dark);">O-</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Universal Donor</div>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary-red);">
+                                <div style="font-weight: 700; color: var(--text-dark);">AB+</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Universal Recipient</div>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #e2e8f0;">
+                                <div style="font-weight: 700; color: var(--text-dark);">A+</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">A+, AB+</div>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 4px solid #e2e8f0;">
+                                <div style="font-weight: 700; color: var(--text-dark);">B+</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">B+, AB+</div>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 1rem; line-height: 1.5;">
+                            <i class="fas fa-lightbulb" style="color: var(--primary-red); margin-right: 0.5rem;"></i>
+                            O- blood can donate to everyone. AB+ blood can receive from everyone.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- How It Works -->
+    <div style="margin-top: 4rem;">
+        <h2 style="text-align: center; color: var(--text-dark); margin-bottom: 3rem; position: relative;">
+            <span style="background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800;">How It Works</span>
+            <div style="width: 100px; height: 4px; background: var(--gradient-primary); margin: 0.5rem auto 0; border-radius: 2px;"></div>
+        </h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div class="dashboard-card" style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: var(--gradient-primary); color: white; line-height: 60px; border-radius: 50%; margin: 0 auto 1.5rem; font-weight: 800; font-size: 1.5rem;">1</div>
+                <h4 style="color: var(--text-dark); margin-bottom: 1rem;">Register Account</h4>
+                <p style="color: var(--text-light); line-height: 1.6;">
+                    Create your account as patient, donor, or hospital staff with basic information.
+                </p>
+            </div>
+            
+            <div class="dashboard-card" style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: var(--gradient-primary); color: white; line-height: 60px; border-radius: 50%; margin: 0 auto 1.5rem; font-weight: 800; font-size: 1.5rem;">2</div>
+                <h4 style="color: var(--text-dark); margin-bottom: 1rem;">Request Blood</h4>
+                <p style="color: var(--text-light); line-height: 1.6;">
+                    Patients request blood through their hospital. Doctors verify the requests.
+                </p>
+            </div>
+            
+            <div class="dashboard-card" style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: var(--gradient-primary); color: white; line-height: 60px; border-radius: 50%; margin: 0 auto 1.5rem; font-weight: 800; font-size: 1.5rem;">3</div>
+                <h4 style="color: var(--text-dark); margin-bottom: 1rem;">Find Match</h4>
+                <p style="color: var(--text-light); line-height: 1.6;">
+                    Donors view verified requests matching their blood type and location.
+                </p>
+            </div>
+            
+            <div class="dashboard-card" style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: var(--gradient-primary); color: white; line-height: 60px; border-radius: 50%; margin: 0 auto 1.5rem; font-weight: 800; font-size: 1.5rem;">4</div>
+                <h4 style="color: var(--text-dark); margin-bottom: 1rem;">Save Lives</h4>
+                <p style="color: var(--text-light); line-height: 1.6;">
+                    Donors donate blood. Hospitals facilitate safe transfusion. Lives are saved!
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Call to Action -->
+    {% if not user.is_authenticated %}
+    <div style="text-align: center; margin-top: 4rem; padding: 3rem; background: linear-gradient(135deg, rgba(255, 245, 245, 0.8) 0%, rgba(255, 230, 230, 0.8) 100%); border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(220, 53, 69, 0.1);">
+        <h3 style="color: var(--text-dark); margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; gap: 1rem;">
+            <i class="fas fa-heart" style="color: var(--primary-red);"></i>
+            Ready to Make a Difference?
+        </h3>
+        <p style="color: var(--text-light); max-width: 600px; margin: 0 auto 2rem; line-height: 1.6;">
+            Join our community of lifesavers today. Whether you need blood or want to donate, 
+            you're just one step away from making an impact.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'register' %}" class="btn btn-primary" style="padding: 1rem 2.5rem;">
+                <i class="fas fa-user-plus"></i> Create Account
+            </a>
+            <a href="{% url 'login' %}" class="btn btn-secondary" style="padding: 1rem 2.5rem;">
+                <i class="fas fa-sign-in-alt"></i> Login Here
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    // Set user type when clicking register buttons
+    function setUserType(type) {
+        localStorage.setItem('preferredUserType', type);
+    }
+    
+    // Animated counter for stats
+    function animateCounter(element, target) {
+        let current = 0;
+        const increment = target / 100;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            element.textContent = Math.floor(current).toLocaleString();
+        }, 20);
+    }
+    
+    // Create blood compatibility matrix
+    function createCompatibilityChart() {
+        const container = document.getElementById('compatibilityChart');
+        if (!container) return;
+        
+        // Blood types
+        const bloodTypes = ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'];
+        
+        // Compatibility matrix (donor -> recipient)
+        const compatibility = {
+            'O-':  ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'], // Universal donor
+            'O+':  ['O+', 'A+', 'B+', 'AB+'],
+            'A-':  ['A-', 'A+', 'AB-', 'AB+'],
+            'A+':  ['A+', 'AB+'],
+            'B-':  ['B-', 'B+', 'AB-', 'AB+'],
+            'B+':  ['B+', 'AB+'],
+            'AB-': ['AB-', 'AB+'],
+            'AB+': ['AB+'] // Universal recipient
+        };
+        
+        // Create chart HTML
+        let html = '<div style="display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; width: 100%; height: 100%;">';
+        
+        // Header row
+        html += '<div style="grid-column: 1; font-weight: 600; color: var(--text-dark); display: flex; align-items: center; justify-content: center;"></div>';
+        bloodTypes.forEach(type => {
+            html += `<div style="font-weight: 600; color: var(--text-dark); display: flex; align-items: center; justify-content: center; transform: rotate(-45deg); font-size: 0.9rem;">${type}</div>`;
+        });
+        
+        // Rows
+        bloodTypes.forEach((donor, i) => {
+            html += `<div style="font-weight: 600; color: var(--text-dark); display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">${donor}</div>`;
+            
+            bloodTypes.forEach((recipient, j) => {
+                const isCompatible = compatibility[donor].includes(recipient);
+                const isSame = donor === recipient;
+                
+                let cellClass = '';
+                let cellContent = '';
+                
+                if (isSame) {
+                    cellClass = 'diagonal';
+                    cellContent = donor;
+                } else if (isCompatible) {
+                    cellClass = 'compatible';
+                    cellContent = '✓';
+                } else {
+                    cellClass = 'incompatible';
+                    cellContent = '✗';
+                }
+                
+                html += `
+                    <div class="compatibility-cell ${cellClass}" 
+                         style="background: ${isCompatible ? 'var(--primary-red)' : '#e2e8f0'};
+                                color: ${isCompatible ? 'white' : '#94a3b8'};
+                                border-radius: 6px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                font-weight: 600;
+                                font-size: ${isSame ? '0.8rem' : '1rem'};
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                                position: relative;"
+                         onmouseenter="showCompatibilityTooltip(this, '${donor}', '${recipient}', ${isCompatible})"
+                         onmouseleave="hideTooltip()">
+                        ${cellContent}
+                    </div>`;
+            });
+        });
+        
+        html += '</div>';
+        container.innerHTML = html;
+        
+        // Add hover effect
+        const cells = container.querySelectorAll('.compatibility-cell');
+        cells.forEach(cell => {
+            cell.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1)';
+                this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            });
+            cell.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        });
+    }
+    
+    // Tooltip functions
+    function showCompatibilityTooltip(element, donor, recipient, isCompatible) {
+        let tooltip = document.getElementById('compatibility-tooltip');
+        if (!tooltip) {
+            tooltip = document.createElement('div');
+            tooltip.id = 'compatibility-tooltip';
+            tooltip.style.cssText = `
+                position: absolute;
+                background: white;
+                color: var(--text-dark);
+                padding: 1rem;
+                border-radius: 8px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+                z-index: 1000;
+                font-size: 0.9rem;
+                min-width: 200px;
+                border: 1px solid #e2e8f0;
+                pointer-events: none;
+                opacity: 0;
+                transform: translateY(10px);
+                transition: all 0.3s ease;
+            `;
+            document.body.appendChild(tooltip);
+        }
+        
+        const message = isCompatible 
+            ? `${donor} can donate to ${recipient}`
+            : `${donor} cannot donate to ${recipient}`;
+        
+        tooltip.innerHTML = `
+            <div style="font-weight: 600; margin-bottom: 0.5rem; color: ${isCompatible ? 'var(--primary-red)' : '#94a3b8'};">
+                <i class="fas fa-${isCompatible ? 'check-circle' : 'times-circle'}"></i>
+                ${message}
+            </div>
+            ${isCompatible ? 
+                '<div style="font-size: 0.8rem; color: var(--text-light);">Blood types are compatible for donation</div>' :
+                '<div style="font-size: 0.8rem; color: var(--text-light);">Blood types are not compatible</div>'
+            }
+        `;
+        
+        const rect = element.getBoundingClientRect();
+        tooltip.style.left = rect.left + window.scrollX + 'px';
+        tooltip.style.top = rect.bottom + window.scrollY + 10 + 'px';
+        
+        setTimeout(() => {
+            tooltip.style.opacity = '1';
+            tooltip.style.transform = 'translateY(0)';
+        }, 10);
+    }
+    
+    function hideTooltip() {
+        const tooltip = document.getElementById('compatibility-tooltip');
+        if (tooltip) {
+            tooltip.style.opacity = '0';
+            tooltip.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+                if (tooltip.parentNode) {
+                    tooltip.parentNode.removeChild(tooltip);
+                }
+            }, 300);
+        }
+    }
+    
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Create compatibility chart
+        createCompatibilityChart();
+        
+        // Animate stats counters
+        setTimeout(() => {
+            const counters = document.querySelectorAll('[style*="font-size: 2.5rem"]');
+            counters.forEach((counter, index) => {
+                const target = [15000, 500, 1200][index] || 0;
+                animateCounter(counter, target);
+            });
+        }, 500);
+        
+        // Animate elements on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.dashboard-card').forEach(card => {
+            observer.observe(card);
+        });
+        
+        // Smooth hover effects for buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Typing effect for main heading
+        const heading = document.querySelector('.gradient-text');
+        if (heading) {
+            const text = heading.textContent;
+            heading.textContent = '';
+            let i = 0;
+            const typeWriter = setInterval(() => {
+                if (i < text.length) {
+                    heading.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeWriter);
+                }
+            }, 50);
+        }
+    });
+    
+    // Add CSS for diagonal cells
+    const style = document.createElement('style');
+    style.textContent = `
+        .compatibility-cell.diagonal {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--light-red) 100%) !important;
+            color: white !important;
+            font-weight: 700 !important;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        .dashboard-card:nth-child(1) { animation-delay: 0.1s; }
+        .dashboard-card:nth-child(2) { animation-delay: 0.2s; }
+        .dashboard-card:nth-child(3) { animation-delay: 0.3s; }
+        .dashboard-card:nth-child(4) { animation-delay: 0.4s; }
+    `;
+    document.head.appendChild(style);
+</script>
+{% endblock %}

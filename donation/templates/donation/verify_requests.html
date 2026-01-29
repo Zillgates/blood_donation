@@ -1,0 +1,83 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: #dc3545; margin-bottom: 1rem;">
+        <i class="fas fa-check-circle"></i> Verify Blood Requests
+    </h1>
+    <p style="color: #666; margin-bottom: 2rem;">Review and verify pending blood requests from patients.</p>
+    
+    {% if requests %}
+    <div style="display: grid; gap: 1.5rem;">
+        {% for req in requests %}
+        <div class="card" style="background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-left: 4px solid #ffc107;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+                <div style="flex: 1;">
+                    <h3 style="color: #333; margin-bottom: 0.5rem;">Request #{{ req.id }}</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div>
+                            <strong>Patient:</strong><br>
+                            {{ req.patient.first_name }} {{ req.patient.last_name }}
+                        </div>
+                        <div>
+                            <strong>Blood Group:</strong><br>
+                            <span style="color: #dc3545; font-weight: bold; font-size: 1.2rem;">{{ req.blood_group }}</span>
+                        </div>
+                        <div>
+                            <strong>Units Required:</strong><br>
+                            {{ req.units_required }}
+                        </div>
+                        <div>
+                            <strong>Urgency:</strong><br>
+                            {% if req.urgency == 'critical' %}
+                                <span style="color: #dc3545; font-weight: bold;">{{ req.urgency|title }}</span>
+                            {% elif req.urgency == 'high' %}
+                                <span style="color: #fd7e14; font-weight: bold;">{{ req.urgency|title }}</span>
+                            {% else %}
+                                {{ req.urgency|title }}
+                            {% endif %}
+                        </div>
+                        <div>
+                            <strong>Required Date:</strong><br>
+                            {{ req.required_date }}
+                        </div>
+                        <div>
+                            <strong>Requested:</strong><br>
+                            {{ req.requested_date|timesince }} ago
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 1rem; padding: 1rem; background: white; border-radius: 8px;">
+                <strong>Reason for Request:</strong><br>
+                {{ req.reason }}
+            </div>
+            
+            <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                <a href="{% url 'verify_request_action' req.id 'reject' %}" 
+                   class="btn btn-secondary"
+                   onclick="return confirm('Are you sure you want to reject this request?')">
+                    <i class="fas fa-times"></i> Reject
+                </a>
+                <a href="{% url 'verify_request_action' req.id 'approve' %}" 
+                   class="btn btn-primary"
+                   onclick="return confirm('Are you sure you want to approve this request?')">
+                    <i class="fas fa-check"></i> Approve
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center; padding: 3rem;">
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: #ddd; margin-bottom: 1rem;"></i>
+        <h3 style="color: #666;">No Pending Requests</h3>
+        <p style="color: #888;">There are currently no pending blood requests to verify.</p>
+        <a href="{% url 'hospital_dashboard' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

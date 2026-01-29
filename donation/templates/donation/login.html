@@ -1,0 +1,124 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+<style>
+.login-wrapper {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.15);
+    animation: popIn .6s ease;
+}
+
+@keyframes popIn {
+    from {opacity:0;transform:scale(.9)}
+    to {opacity:1;transform:scale(1)}
+}
+
+.input-box {
+    position: relative;
+    margin-bottom: 1.6rem;
+}
+
+.input-box i {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #dc3545;
+}
+
+.input-box input {
+    width: 100%;
+    padding: .9rem .9rem .9rem 2.5rem;
+    border-radius: 30px;
+    border: 2px solid #eee;
+    transition: .3s;
+}
+
+.input-box input:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 4px rgba(220,53,69,.15);
+}
+
+.toggle-pass {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999;
+}
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <h2 style="color:#dc3545;text-align:center;margin-bottom:1.5rem;">
+            <i class="fas fa-user-lock"></i> Welcome Back
+        </h2>
+
+        <p style="text-align:center;color:#666;margin-bottom:2rem;">
+            Login to continue saving lives
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="input-box">
+                <i class="fas fa-user"></i>
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" id="password" placeholder="Password" required>
+                <span class="toggle-pass" onclick="togglePassword()">
+                    <i class="fas fa-eye"></i>
+                </span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:1rem;margin-top:1rem;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </form>
+
+        <div style="text-align:center;margin-top:2rem;">
+            <p>Don't have an account?
+                <a href="{% url 'register' %}" style="color:#dc3545;font-weight:600;text-decoration:none;">
+                    Register
+                </a>
+            </p>
+
+            <p style="margin-top:.5rem;">
+                <a href="{% url 'home' %}" style="color:#777;text-decoration:none;">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function togglePassword(){
+    const pass = document.getElementById("password");
+    if(pass.type === "password"){
+        pass.type = "text";
+    }else{
+        pass.type = "password";
+    }
+}
+</script>
+
+{% endblock %}

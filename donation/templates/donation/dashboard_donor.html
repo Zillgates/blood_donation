@@ -1,0 +1,73 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: #dc3545; margin-bottom: 1rem;">
+        <i class="fas fa-hand-holding-heart"></i> Donor Dashboard
+    </h1>
+    <p style="color: #666; margin-bottom: 2rem;">Welcome, {{ user.first_name }}! Thank you for being a life saver.</p>
+    
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <i class="fas fa-heart"></i>
+            <h3>My Blood Group</h3>
+            <p style="font-size: 2rem; color: #dc3545; font-weight: bold;">{{ user.userprofile.blood_group }}</p>
+            <p>You can donate to patients with matching blood type</p>
+        </div>
+        
+        <div class="dashboard-card">
+            <i class="fas fa-list"></i>
+            <h3>Available Requests</h3>
+            <p>View blood requests that match your blood group</p>
+            <a href="{% url 'available_requests' %}" class="btn btn-primary">View Requests</a>
+        </div>
+        
+        <div class="dashboard-card">
+            <i class="fas fa-history"></i>
+            <h3>My Donations</h3>
+            <p>Track your donation history</p>
+            <a href="{% url 'my_donations' %}" class="btn btn-secondary">View History</a>
+        </div>
+    </div>
+    
+    <div class="table-container">
+        <h3 style="padding: 1rem; margin: 0; color: #dc3545;">Recent Donations</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Donation ID</th>
+                    <th>Request ID</th>
+                    <th>Blood Group</th>
+                    <th>Units Donated</th>
+                    <th>Donation Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for donation in donations|slice:":5" %}
+                <tr>
+                    <td>#{{ donation.id }}</td>
+                    <td>#{{ donation.request.id }}</td>
+                    <td><strong>{{ donation.request.blood_group }}</strong></td>
+                    <td>{{ donation.units_donated }}</td>
+                    <td>{{ donation.donation_date|date:"M d, Y" }}</td>
+                    <td>
+                        {% if donation.is_completed %}
+                            <span class="status-badge status-fulfilled">Completed</span>
+                        {% else %}
+                            <span class="status-badge status-pending">Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem; color: #666;">
+                        No donations yet. <a href="{% url 'available_requests' %}" style="color: #dc3545;">Find requests to donate</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

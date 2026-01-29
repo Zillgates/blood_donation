@@ -1,0 +1,83 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: #dc3545; margin-bottom: 1rem;">
+        <i class="fas fa-list"></i> My Blood Requests
+    </h1>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Blood Group</th>
+                    <th>Units</th>
+                    <th>Urgency</th>
+                    <th>Required Date</th>
+                    <th>Status</th>
+                    <th>Requested Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td>#{{ req.id }}</td>
+                    <td><strong>{{ req.blood_group }}</strong></td>
+                    <td>{{ req.units_required }}</td>
+                    <td>
+                        {% if req.urgency == 'critical' %}
+                            <span style="color: #dc3545; font-weight: bold;">{{ req.urgency|title }}</span>
+                        {% elif req.urgency == 'high' %}
+                            <span style="color: #fd7e14; font-weight: bold;">{{ req.urgency|title }}</span>
+                        {% else %}
+                            {{ req.urgency|title }}
+                        {% endif %}
+                    </td>
+                    <td>{{ req.required_date }}</td>
+                    <td>
+                        {% if req.status == 'pending' %}
+                            <span class="status-badge status-pending">Pending</span>
+                        {% elif req.status == 'approved' %}
+                            <span class="status-badge status-approved">Approved</span>
+                        {% elif req.status == 'rejected' %}
+                            <span class="status-badge status-rejected">Rejected</span>
+                        {% elif req.status == 'fulfilled' %}
+                            <span class="status-badge status-fulfilled">Fulfilled</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ req.requested_date|date:"M d, Y" }}</td>
+                    <td>
+                        <a href="#" onclick="showRequestDetails({{ req.id }})" class="btn btn-secondary" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 2rem; color: #666;">
+                        No requests found. <a href="{% url 'request_blood' %}" style="color: #dc3545;">Create your first request</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{% url 'patient_dashboard' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+        <a href="{% url 'request_blood' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Request
+        </a>
+    </div>
+</div>
+
+<script>
+    function showRequestDetails(requestId) {
+        alert('Request details for #' + requestId + ' will be displayed here. You can expand this functionality to show more details in a modal.');
+    }
+</script>
+{% endblock %}

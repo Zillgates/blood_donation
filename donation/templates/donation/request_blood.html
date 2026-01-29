@@ -1,0 +1,48 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #dc3545; margin-bottom: 1rem;">
+        <i class="fas fa-tint"></i> Request Blood
+    </h2>
+    <p style="color: #666; margin-bottom: 2rem;">Submit a blood request for your hospital: <strong>{{ user.userprofile.hospital.name }}</strong></p>
+    
+    <form method="POST" action="">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="id_blood_group"><i class="fas fa-tint"></i> Blood Group Required</label>
+            {{ form.blood_group }}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_units_required"><i class="fas fa-flask"></i> Units Required</label>
+            {{ form.units_required }}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_urgency"><i class="fas fa-exclamation-triangle"></i> Urgency Level</label>
+            {{ form.urgency }}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_required_date"><i class="fas fa-calendar"></i> Required Date</label>
+            {{ form.required_date }}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_reason"><i class="fas fa-file-medical"></i> Reason for Request</label>
+            {{ form.reason }}
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <a href="{% url 'patient_dashboard' %}" class="btn btn-secondary" style="flex: 1;">
+                <i class="fas fa-arrow-left"></i> Cancel
+            </a>
+            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                <i class="fas fa-paper-plane"></i> Submit Request
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

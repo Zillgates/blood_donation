@@ -1,0 +1,226 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+<style>
+.register-wrapper{
+    min-height:75vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.register-card{
+    width:100%;
+    max-width:650px;
+    padding:2.5rem;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(14px);
+    border-radius:22px;
+    box-shadow:0 25px 60px rgba(0,0,0,.18);
+    animation:popIn .6s ease;
+}
+
+@keyframes popIn{
+    from{opacity:0;transform:scale(.9)}
+    to{opacity:1;transform:scale(1)}
+}
+
+.input-box{
+    position:relative;
+    margin-bottom:.4rem;
+}
+
+.input-box i{
+    position:absolute;
+    top:50%;
+    left:14px;
+    transform:translateY(-50%);
+    color:#dc3545;
+}
+
+.input-box input,
+.input-box select,
+.input-box textarea{
+    width:100%;
+    padding:.85rem .85rem .85rem 2.6rem;
+    border-radius:30px;
+    border:2px solid #eee;
+    transition:.3s;
+}
+
+.input-box input:focus,
+.input-box select:focus,
+.input-box textarea:focus{
+    border-color:#dc3545;
+    box-shadow:0 0 0 4px rgba(220,53,69,.15);
+}
+
+.help-text{
+    font-size:.8rem;
+    color:#777;
+    margin:0 0 1rem .5rem;
+}
+
+.toggle-pass{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    color:#999;
+}
+
+.grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1rem;
+}
+
+@media(max-width:600px){
+    .grid-2{grid-template-columns:1fr;}
+}
+</style>
+
+<div class="register-wrapper">
+<div class="register-card">
+
+<h2 style="color:#dc3545;text-align:center;margin-bottom:1.2rem;">
+    <i class="fas fa-user-plus"></i> Create Account
+</h2>
+
+<p style="text-align:center;color:#666;margin-bottom:2rem;">
+    Fill the form below to join the Blood Donation System
+</p>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="input-box">
+    <i class="fas fa-user"></i>
+    {{ form.username }}
+</div>
+<div class="help-text">Username</div>
+
+<div class="grid-2">
+    <div>
+        <div class="input-box">
+            <i class="fas fa-id-card"></i>
+            {{ form.first_name }}
+        </div>
+        <div class="help-text">First Name</div>
+    </div>
+
+    <div>
+        <div class="input-box">
+            <i class="fas fa-id-card"></i>
+            {{ form.last_name }}
+        </div>
+        <div class="help-text">Last Name</div>
+    </div>
+</div>
+
+<div class="input-box">
+    <i class="fas fa-envelope"></i>
+    {{ form.email }}
+</div>
+<div class="help-text">Email</div>
+
+<div class="grid-2">
+    <div>
+        <div class="input-box">
+            <i class="fas fa-lock"></i>
+            {{ form.password1 }}
+            <span class="toggle-pass" onclick="togglePassword('id_password1')">
+                <i class="fas fa-eye"></i>
+            </span>
+        </div>
+        <div class="help-text">Password</div>
+    </div>
+
+    <div>
+        <div class="input-box">
+            <i class="fas fa-lock"></i>
+            {{ form.password2 }}
+            <span class="toggle-pass" onclick="togglePassword('id_password2')">
+                <i class="fas fa-eye"></i>
+            </span>
+        </div>
+        <div class="help-text">Confirm Password</div>
+    </div>
+</div>
+
+<div class="input-box">
+    <i class="fas fa-phone"></i>
+    {{ form.phone }}
+</div>
+<div class="help-text">Phone</div>
+
+<div class="input-box">
+    <i class="fas fa-map-marker-alt"></i>
+    {{ form.address }}
+</div>
+<div class="help-text">Your current location.</div>
+
+<div class="input-box">
+    <i class="fas fa-users"></i>
+    <select name="user_type" id="id_user_type" onchange="toggleFields()">
+        <option value="patient">Patient (Request Blood)</option>
+        <option value="donor">Donor (Give Blood)</option>
+        <option value="hospital">Hospital Staff(verify request)</option>
+    </select>
+</div>
+<div class="help-text">Choose Role</div>
+
+<div class="input-box" id="hospital-field">
+    <i class="fas fa-hospital"></i>
+    {{ form.hospital }}
+</div>
+<div class="help-text" id="hospital-help">Required for patients and hospital staff.</div>
+
+<div class="input-box" id="blood-group-field">
+    <i class="fas fa-tint"></i>
+    {{ form.blood_group }}
+</div>
+<div class="help-text" id="blood-help">Required only for donors.</div>
+
+<button type="submit" class="btn btn-primary" style="width:100%;padding:1rem;margin-top:1rem;">
+    <i class="fas fa-user-plus"></i> Register
+</button>
+
+</form>
+
+<div style="text-align:center;margin-top:2rem;">
+    <p>Already have an account?
+        <a href="{% url 'login' %}" style="color:#dc3545;font-weight:600;text-decoration:none;">
+            Login
+        </a>
+    </p>
+</div>
+
+</div>
+</div>
+
+<script>
+function togglePassword(id){
+    const el=document.getElementById(id);
+    el.type = el.type === "password" ? "text" : "password";
+}
+
+function toggleFields(){
+    const type=document.getElementById("id_user_type").value;
+    const hospital=document.getElementById("hospital-field");
+    const blood=document.getElementById("blood-group-field");
+    const hospitalHelp=document.getElementById("hospital-help");
+    const bloodHelp=document.getElementById("blood-help");
+
+    hospital.style.display = (type==="patient"||type==="hospital")?"block":"none";
+    hospitalHelp.style.display = hospital.style.display;
+
+    blood.style.display = (type==="donor")?"block":"none";
+    bloodHelp.style.display = blood.style.display;
+}
+
+document.addEventListener("DOMContentLoaded",toggleFields);
+</script>
+
+{% endblock %}

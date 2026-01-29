@@ -1,0 +1,85 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: #dc3545; margin-bottom: 1rem;">
+        <i class="fas fa-user-injured"></i> Patient Dashboard
+    </h1>
+    <p style="color: #666; margin-bottom: 2rem;">Welcome, {{ user.first_name }}! Here you can manage your blood requests.</p>
+    
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <i class="fas fa-tint"></i>
+            <h3>Request Blood</h3>
+            <p>Create a new blood request for your hospital</p>
+            <a href="{% url 'request_blood' %}" class="btn btn-primary">New Request</a>
+        </div>
+        
+        <div class="dashboard-card">
+            <i class="fas fa-list"></i>
+            <h3>My Requests</h3>
+            <p>View and track your blood requests</p>
+            <a href="{% url 'my_requests' %}" class="btn btn-secondary">View Requests</a>
+        </div>
+        
+        <div class="dashboard-card">
+            <i class="fas fa-user"></i>
+            <h3>My Profile</h3>
+            <p>Hospital: {{ user.userprofile.hospital.name }}</p>
+            <p>Blood Group: {{ user.userprofile.blood_group|default:"Not specified" }}</p>
+        </div>
+    </div>
+    
+    <div class="table-container">
+        <h3 style="padding: 1rem; margin: 0; color: #dc3545;">Recent Requests</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Blood Group</th>
+                    <th>Units</th>
+                    <th>Urgency</th>
+                    <th>Required Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in requests|slice:":5" %}
+                <tr>
+                    <td>#{{ req.id }}</td>
+                    <td><strong>{{ req.blood_group }}</strong></td>
+                    <td>{{ req.units_required }}</td>
+                    <td>
+                        {% if req.urgency == 'critical' %}
+                            <span style="color: #dc3545; font-weight: bold;">{{ req.urgency|title }}</span>
+                        {% elif req.urgency == 'high' %}
+                            <span style="color: #fd7e14; font-weight: bold;">{{ req.urgency|title }}</span>
+                        {% else %}
+                            {{ req.urgency|title }}
+                        {% endif %}
+                    </td>
+                    <td>{{ req.required_date }}</td>
+                    <td>
+                        {% if req.status == 'pending' %}
+                            <span class="status-badge status-pending">Pending</span>
+                        {% elif req.status == 'approved' %}
+                            <span class="status-badge status-approved">Approved</span>
+                        {% elif req.status == 'rejected' %}
+                            <span class="status-badge status-rejected">Rejected</span>
+                        {% elif req.status == 'fulfilled' %}
+                            <span class="status-badge status-fulfilled">Fulfilled</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem; color: #666;">
+                        No requests found. <a href="{% url 'request_blood' %}" style="color: #dc3545;">Create your first request</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
